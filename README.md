@@ -31,4 +31,4 @@ The player has to guess the hidden word one letter at a time. Each incorrect gue
 4. Start guessing the letters.
 
 ## Author
-Vijaypa Singh
+Vijaypal Singh
