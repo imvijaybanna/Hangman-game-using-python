@@ -1,0 +1,49 @@
+import random
+
+words = [
+    "python", "computer", "keyboard", "monitor",
+    "programming"
+]
+
+word = random.choice(words)
+guessed = []
+wrong = 6
+
+print("=== HANGMAN GAME ===")
+
+while wrong > 0:
+    display = ""
+
+    for letter in word:
+        if letter in guessed:
+            display += letter + " "
+        else:
+            display += "_ "
+
+    print("\nWord:", display)
+
+    if "_" not in display:
+        print("🎉 Congratulations! You guessed the word:", word)
+        break
+
+    print("Wrong guesses left:", wrong)
+
+    guess = input("Enter a letter: ").lower()
+
+    if len(guess) != 1 or not guess.isalpha():
+        print("Enter only one alphabet.")
+        continue
+
+    if guess in guessed:
+        print("You already guessed that letter.")
+        continue
+
+    guessed.append(guess)
+
+    if guess not in word:
+        wrong -= 1
+        print("❌ Wrong guess!")
+
+if wrong == 0:
+    print("\n💀 Game Over!")
+    print("The correct word was:", word)
